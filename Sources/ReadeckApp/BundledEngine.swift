@@ -34,7 +34,7 @@ enum BundledEngine {
         else {
             return nil
         }
-        // "readeck version: 0.23.4"
+        // "readeck version: 0.23.6"
         return text
             .split(separator: "\n")
             .first?
