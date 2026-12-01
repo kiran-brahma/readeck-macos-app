@@ -55,13 +55,13 @@ Later builds take seconds, because the engine is already in `vendor/`.
 ### Build a specific release
 
 ```sh
-git checkout 0.23.4-1
+git checkout 0.23.6
 ./scripts/build.sh
 ```
 
 The tag is the Readeck engine version, so the app version and the engine version
 always match. A fix to the launcher alone takes a revision suffix, as in
-`0.23.4-1`.
+`0.23.6-1`.
 
 ## Install or update from source
 
@@ -91,7 +91,7 @@ them.
 Download with `gh` or `curl`, not a browser.
 
 ```sh
-tag=0.23.4-1
+tag=0.23.6
 gh release download "$tag" --repo kiran-brahma/readeck-macos-app -D ~/Downloads
 (cd ~/Downloads && shasum -a 256 -c "Readeck-$tag-macos-arm64.zip.sha256")
 ditto -x -k ~/Downloads/"Readeck-$tag-macos-arm64.zip" /Applications
@@ -100,7 +100,7 @@ ditto -x -k ~/Downloads/"Readeck-$tag-macos-arm64.zip" /Applications
 Without `gh`:
 
 ```sh
-tag=0.23.4-1
+tag=0.23.6
 base=https://github.com/kiran-brahma/readeck-macos-app/releases/download/$tag
 curl -L -O "$base/Readeck-$tag-macos-arm64.zip"
 curl -L -O "$base/Readeck-$tag-macos-arm64.zip.sha256"
@@ -146,7 +146,7 @@ Two notes:
 
 The tag matches Readeck's own tag exactly, with no `v` prefix. For a launcher-only
 fix with no engine change, set `RELEASE_REVISION` in `scripts/versions.sh` to
-produce `0.23.4-1`.
+produce `0.23.6-1`.
 
 `release.sh` refuses to run on a dirty tree, refuses an existing tag both locally
 and on the remote, and refuses unless `verify.sh` reports 35/35. There is no
